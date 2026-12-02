@@ -1,6 +1,7 @@
 // Import any needed model functions
 import bcrypt from 'bcrypt';
 import { createUser, authenticateUser, getAllUsers } from '../models/users.js';
+import { getProjectsByVolunteerId } from '../models/volunteers.js';
 
 // PostgreSQL error code for a UNIQUE constraint violation
 // (each email address can only be registered once)
@@ -137,11 +138,14 @@ const requireRole = (role) => {
     };
 };
 
-const showDashboard = (req, res) => {
-    const { name, email, role_name } = req.session.user;
+const showDashboard = async (req, res) => {
+    const { user_id, name, email, role_name } = req.session.user;
     const title = 'Dashboard';
 
-    res.render('dashboard', { title, name, email, role: role_name });
+    // The service projects this user has signed up to volunteer for
+    const volunteerProjects = await getProjectsByVolunteerId(user_id);
+
+    res.render('dashboard', { title, name, email, role: role_name, volunteerProjects });
 };
 
 const showUsersPage = async (req, res) => {

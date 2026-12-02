@@ -24,6 +24,23 @@
     <p><strong>Location:</strong> <%= project.location %></p>
     <p><strong>Partner organization:</strong> <a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a></p>
 
+    <%# Volunteer options are only shown to logged-in users %>
+    <% if (user) { %>
+        <div class="volunteer-box">
+            <% if (isVolunteering) { %>
+                <p><strong>You are volunteering for this project.</strong></p>
+                <form action="/remove-volunteer/<%= project.project_id %>" method="POST" class="inline-form">
+                    <button type="submit" class="button-secondary">Remove Me as a Volunteer</button>
+                </form>
+            <% } else { %>
+                <p>Want to help with this project?</p>
+                <form action="/volunteer/<%= project.project_id %>" method="POST" class="inline-form">
+                    <button type="submit">Volunteer for This Project</button>
+                </form>
+            <% } %>
+        </div>
+    <% } %>
+
 </main>
 
 <%- include('partials/footer') %>

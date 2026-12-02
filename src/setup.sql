@@ -103,3 +103,13 @@ password_hash VARCHAR(255) NOT NULL,
 role_id INTEGER REFERENCES roles(role_id),
 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Project/volunteer relationship (many-to-many): a user can volunteer for many projects
+-- and a project can have many volunteers. The composite primary key stops a user
+-- from signing up for the same project twice.
+CREATE TABLE project_volunteer (
+user_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+project_id INTEGER NOT NULL REFERENCES project(project_id) ON DELETE CASCADE,
+signed_up_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+PRIMARY KEY (user_id, project_id)
+);
