@@ -266,6 +266,46 @@ button[type="submit"]:focus-visible {
     background-color: var(--color-primary-dark);
 }
 
+/* Lighter button for actions like "Remove Me" */
+button[type="submit"].button-secondary {
+    color: var(--color-primary);
+    background-color: #e3eef3;
+}
+
+button[type="submit"].button-secondary:hover,
+button[type="submit"].button-secondary:focus-visible {
+    color: #ffffff;
+    background-color: var(--color-primary);
+}
+
+/* A form that is just one button (volunteer and remove buttons): no card around it */
+form.inline-form {
+    max-width: none;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+
+/* ==========================================================
+   Volunteer box (service project details page)
+   ========================================================== */
+.volunteer-box {
+    max-width: 40rem;
+    margin: 2rem 0 0;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-primary);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.volunteer-box p {
+    margin-bottom: 0.75rem;
+}
+
 /* ==========================================================
    Data tables (registered users page)
    ========================================================== */

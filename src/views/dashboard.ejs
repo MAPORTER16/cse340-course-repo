@@ -9,5 +9,29 @@
     <% if (user && user.role_name === 'admin') { %>
         <p><a href="/users">View All Registered Users</a></p>
     <% } %>
+
+    <h2>My Volunteer Projects</h2>
+
+    <% if (volunteerProjects.length === 0) { %>
+        <p>You have not signed up to volunteer for any service projects yet. <a href="/projects">Browse upcoming service projects</a>.</p>
+    <% } else { %>
+        <ul>
+            <% volunteerProjects.forEach(project => { %>
+                <li>
+                    <a href="/project/<%= project.project_id %>"><strong><%= project.title %></strong></a>
+                    <p>
+                        <%= project.date.toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' }) %><br>
+                        <%= project.location %><br>
+                        <a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a>
+                    </p>
+                    <form action="/remove-volunteer/<%= project.project_id %>" method="POST" class="inline-form">
+                        <%# Tells the controller to send the user back to the dashboard afterward %>
+                        <input type="hidden" name="returnTo" value="dashboard">
+                        <button type="submit" class="button-secondary">Remove Me</button>
+                    </form>
+                </li>
+            <% }); %>
+        </ul>
+    <% } %>
 </main>
 <%- include('partials/footer') %>

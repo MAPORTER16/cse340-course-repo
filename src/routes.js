@@ -42,6 +42,7 @@ import {
     showDashboard,
     showUsersPage
 } from './controllers/users.js';
+import { processVolunteerSignup, processVolunteerRemoval } from './controllers/volunteers.js';
 import { testErrorPage } from './controllers/errors.js';
 
 const router = express.Router();
@@ -117,6 +118,10 @@ router.get('/dashboard', requireLogin, showDashboard);
 
 // Admin-only list of all registered users
 router.get('/users', requireRole('admin'), showUsersPage);
+
+// Volunteer routes (requireLogin runs first, so only logged-in users can sign up or leave)
+router.post('/volunteer/:projectId', requireLogin, processVolunteerSignup);
+router.post('/remove-volunteer/:projectId', requireLogin, processVolunteerRemoval);
 
 // error-handling routes
 router.get('/test-error', testErrorPage);
